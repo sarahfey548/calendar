@@ -1578,15 +1578,29 @@ $('done').addEventListener('click', () => closeSheet('menu'));
 $('menu').addEventListener('click', e => { if (e.target.id === 'menu') closeSheet('menu'); });
 
 // ---------- Refresh button: reload everything and go back to today ----------
+// If a newer version of this page is on GitHub, reload into it
+const BUILD = '2026-12-17b';
+async function newerVersion() {
+  try {
+    const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text();
+    return t.includes('const BUILD = ') && !t.includes("const BUILD = '" + BUILD + "'");
+  } catch (e) { return false; }
+}
 $('refresh').addEventListener('click', async () => {
   const b = $('refresh');
   if (b.classList.contains('busy')) return;
   b.classList.add('busy'); setStatus('updating…');
+  if (await newerVersion()) return location.reload();
   goToday();
   await Promise.all([loadTasks(), loadData()]);
   b.classList.remove('busy');
   fullRefresh();
 });
+// Check for a new version once an hour, when nothing is open
+setInterval(async () => {
+  if (pending || !$('edit').hidden || !$('cap').hidden || !$('menu').hidden) return;
+  if (await newerVersion()) location.reload();
+}, 3600000);
 
 // ---------- E-ink ghosting cleanup ----------
 function fullRefresh() {
