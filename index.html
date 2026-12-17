@@ -24,7 +24,7 @@
     -webkit-user-select: none; user-select: none;
     display: grid; gap: .9rem; padding: 1.1rem 1.1rem .8rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-areas: "top" "cal" "todo";
   }
   body.no-todo { grid-template-rows: auto minmax(0, 1fr); }
@@ -54,12 +54,6 @@
   .sub.warn { display: inline-flex; width: auto; background: #1a1a1a; color: #fff; border-radius: 99px;
               padding: .18rem .65rem; font-size: .72rem; }
 
-  .wx { flex: 0 0 auto; background: #f1f1f1; border-radius: 1.1rem; padding: .55rem .8rem .55rem .6rem; }
-  .wx-main { display: flex; align-items: center; gap: .45rem; }
-  .wx-main svg { width: 2.3rem; height: 2.3rem; flex: 0 0 auto; }
-  .wx .temp { font-size: 1.7rem; font-weight: 700; line-height: 1; }
-  .wx .sub2 { font-size: .72rem; color: #555; margin-top: .15rem; white-space: nowrap; }
-  .hourly { display: none; }
   .h { text-align: center; font-size: .6rem; font-weight: 700; color: #666; }
   .h svg { display: block; width: 1.35rem; height: 1.35rem; margin: .15rem auto; }
   .h b { font-size: .78rem; color: #1a1a1a; }
@@ -143,7 +137,8 @@
 
   /* ---------- To-dos ---------- */
   .todo-wrap { grid-area: todo; display: flex; flex-direction: column; min-height: 0;
-               background: #f1f1f1; border-radius: 1.1rem; padding: .7rem .85rem .6rem; }
+               background: #fff; border: 2px solid #1a1a1a; border-radius: 1.1rem; padding: .65rem .85rem .4rem .45rem; }
+  .todo-head { padding-left: .55rem; }
   .todo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .25rem; }
   .todo-head h2 { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 1.05rem; font-weight: 500; }
   .todo-head h2 small { font-family: Nunito, sans-serif; font-style: normal; font-size: .7rem; font-weight: 700;
@@ -167,7 +162,7 @@
   .todo.done .box svg { display: block; }
   .todo.done .label { text-decoration: line-through; color: #888; }
   .label { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: break-word; }
-  .todos { max-height: 5.2rem; }
+  .todos { max-height: none; flex: 1; }
   .due { font-size: .65rem; font-weight: 700; color: #666; background: #fff; border-radius: 99px; padding: .08rem .45rem; }
   .due.urgent { background: #1a1a1a; color: #fff; }
   .empty { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: .9rem; color: #666; }
@@ -178,19 +173,69 @@
   form button { font-size: .82rem; font-weight: 800; background: #1a1a1a; color: #fff;
                 border: 0; border-radius: 99px; padding: .22rem .85rem; }
 
+  /* ---------- Tasks ---------- */
+  .tsec { display: flex; justify-content: space-between; align-items: baseline; font-size: .66rem; font-weight: 800;
+          letter-spacing: .07em; text-transform: uppercase; color: #777; margin: .7rem 0 .05rem .55rem; }
+  .tsec:first-child { margin-top: .15rem; }
+  .tsec small { font-size: .66rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+  .tk { display: flex; align-items: flex-start; gap: .55rem; padding: .4rem 0 .4rem .55rem; border-bottom: 1px solid #dedede; position: relative; }
+  .tk:last-child { border-bottom: 0; }
+  .tk .box { width: 1.3rem; height: 1.3rem; border-radius: 50%; margin-top: .05rem; border-color: #8a8a8a; }
+  .tk.p-high .box { border-color: #1a1a1a; border-width: 2.5px; }
+  .tk .box svg { width: .8rem; height: .8rem; }
+  .tk.fin .box { background: #1a1a1a; border-color: #1a1a1a; }
+  .tk.fin .box svg { display: block; }
+  .tk.p-high::before { content: ""; position: absolute; left: 0; top: .5rem; bottom: .5rem; width: .2rem; border-radius: 2px; background: #1a1a1a; }
+  .tk .lb { flex: 1; min-width: 0; }
+  .tk .tt { display: block; font-size: .95rem; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+  .tk.p-high .tt { font-weight: 800; }
+  .tk.p-low .tt { color: #6b6b6b; font-weight: 600; }
+  .tk.sm .tt { font-size: .86rem; font-weight: 600; }
+  .tk.sm.p-high .tt { font-weight: 800; }
+  .tk .mt { display: block; font-size: .7rem; font-weight: 600; color: #6b6b6b; margin-top: .08rem; line-height: 1.3; }
+  .tk .mt b { color: #1a1a1a; font-weight: 800; }
+  .tk.fin .tt { text-decoration: line-through; color: #888; font-weight: 600; }
+  .tclear { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: .9rem; color: #666; padding: .3rem 0 .2rem .55rem; }
+  .tmore { display: block; width: 100%; text-align: left; border: 0; background: none; font-size: .75rem; font-weight: 800;
+           color: #555; padding: .55rem 0 .3rem .55rem; }
+  .plus.txt { width: auto; padding: 0 .7rem; font-size: .75rem; font-weight: 800; background: #fff; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 99px; }
+  .e-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .6rem; margin-top: .6rem; }
+  .e-grid label, .e-lbl { display: block; font-size: .7rem; font-weight: 800; color: #666; margin-bottom: .15rem; }
+  .card select, .card input[type=date], .card input[type=number] { width: 100%; font: inherit; font-size: .85rem; font-weight: 700;
+         border: 2px solid #1a1a1a; border-radius: .7rem; padding: .28rem .5rem; background: #fff; color: #1a1a1a; }
+  .e-check { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; font-size: .85rem; font-weight: 700; }
+  .e-check input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
+  .e-pre { max-height: 6.5rem; overflow-y: auto; border: 2px solid #e0e0e0; border-radius: .7rem; padding: .15rem .55rem; }
+  .e-pre label { display: flex; align-items: center; gap: .45rem; font-size: .82rem; font-weight: 600; padding: .2rem 0; color: #1a1a1a; }
+  .e-pre input { flex: 0 0 auto; width: 1rem; height: 1rem; }
+  textarea.en { width: 100%; font: inherit; font-size: .85rem; border: 2px solid #e0e0e0; border-radius: .7rem; padding: .35rem .55rem; resize: none; outline: none; min-height: 2.6rem; }
+  .btn.warn { border-style: dashed; }
+  .todos .tk { padding: .32rem 0 .32rem .55rem; }
+  .todos .tk .tt { font-size: .86rem; }
+  .todos .tk.sm .tt { font-size: .8rem; }
+  .todos .tk .box { width: 1.15rem; height: 1.15rem; }
+  .todo-head .plus { width: 1.65rem; height: 1.65rem; font-size: 1.05rem; line-height: 1; padding-bottom: .1rem; }
+  .todo-head .todo-btns { gap: .3rem; }
+  .todo-head .plus.txt { width: auto; }
+  .todo-head .plus svg { width: .9rem; height: .9rem; }
+  .todo-head h2 { font-size: .98rem; }
+  #toast { position: fixed; left: 50%; bottom: .9rem; transform: translateX(-50%); z-index: 60; background: #1a1a1a; color: #fff;
+           border-radius: 99px; padding: .25rem .3rem .25rem .9rem; display: flex; gap: .7rem; align-items: center;
+           font-size: .8rem; font-weight: 700; max-width: calc(100% - 2rem); }
+  #toast[hidden] { display: none; }
+  #toast span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #toast button { border: 0; background: #fff; color: #1a1a1a; border-radius: 99px; font-size: .78rem; font-weight: 800; padding: .25rem .8rem; }
+
   /* ---------- Sideways ---------- */
   @media (orientation: landscape) {
-    body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
            grid-template-areas: "cal top" "cal todo"; column-gap: 1.2rem; row-gap: .7rem; }
     .top { flex-direction: column; align-items: stretch; gap: .55rem; }
     .hello { font-size: .82rem; }
     .hello .iconbtn { margin-left: .25rem; width: 1.4rem; height: 1.4rem; }
-    .date { font-size: 1.45rem; }
+    .date { font-size: 1.2rem; }
     .date .d1, .date .d2, .date .d3 { display: inline; }
     .sub { margin-top: .25rem; }
-    .wx { display: flex; align-items: center; gap: .8rem; padding: .45rem .75rem .45rem .5rem; }
-    .wx-main svg { width: 1.9rem; height: 1.9rem; }
-    .wx .temp { font-size: 1.4rem; }
     .hourly { display: flex; flex: 1; min-width: 0; justify-content: space-around; overflow: hidden;
               padding-left: .7rem; border-left: 1px solid #dcdcdc; }
     .h { font-size: .55rem; }
@@ -199,16 +244,13 @@
     .quote.on { display: none; }
     .top { zoom: var(--hdr, 1); }
     .todo-wrap { zoom: var(--todo, 1); }
-    body.big { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-    .hourly .h:nth-child(n+4) { display: none; }
-    .todo-wrap { padding: .75rem .9rem .5rem; }
+    body.big { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .todo-wrap { padding: .65rem .85rem .4rem .45rem; }
     .todos { max-height: none; flex: 1; }
 
     body.no-todo { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top" "cal"; }
     body.no-todo .top { flex-direction: row; align-items: center; }
     body.no-todo .date .d1, body.no-todo .date .d2, body.no-todo .date .d3 { display: inline; }
-    body.no-todo .wx { display: flex; align-items: center; gap: 1rem; padding: .55rem .9rem .55rem .6rem; }
-    body.no-todo .hourly { margin: 0; padding: 0 0 0 1rem; border-top: 0; border-left: 1px solid #dcdcdc; gap: .9rem; }
     body.no-todo .quote.on { display: none; }
   }
 
@@ -282,8 +324,6 @@
   .n-card { margin-top: 1.6rem; width: min(100%, 22rem); background: #f1f1f1; border-radius: 1.2rem; padding: 1rem 1.1rem; text-align: left; }
   .n-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
   .n-head h3 { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem; }
-  .n-wx { display: flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 700; }
-  .n-wx svg { width: 1.5rem; height: 1.5rem; }
   .n-ev { display: flex; gap: .6rem; font-size: .9rem; font-weight: 600; padding: .15rem 0; }
   .n-ev .tm { flex: 0 0 3.8rem; font-weight: 800; }
   .n-ev.other { color: #888; }
@@ -293,6 +333,90 @@
 
   .status { position: fixed; right: .6rem; bottom: .2rem; font-size: .5rem; color: #aaa; }
   #flash { position: fixed; inset: 0; background: #000; display: none; z-index: 99; }
+
+  /* ---------- Blocked, wide mode, agenda, review priority ---------- */
+  .tk.blk .tt { color: #8a8a8a; font-weight: 600; }
+  .tk.blk .box { border-style: dashed; }
+  .tk .tg { font-weight: 700; }
+  #wideBtn { display: none; }
+  #wideBtn svg { width: .95rem; height: .95rem; }
+  .agd { font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #777; margin: .5rem 0 .15rem; }
+  .agd:first-child { margin-top: 0; }
+  .agi { display: flex; gap: .5rem; align-items: baseline; padding: .3rem 0; border-bottom: 1px solid #e4e4e4; font-size: .85rem; font-weight: 700; }
+  .agi:last-child { border-bottom: 0; }
+  .agi .agt { flex: 0 0 3.6rem; font-size: .72rem; font-weight: 700; color: #555; }
+  .agi.other { color: #8a8a8a; }
+  .agi.past { color: #9a9a9a; font-weight: 600; text-decoration: line-through; text-decoration-color: #bbb; }
+  .agi.now .agt { color: #1a1a1a; font-weight: 800; }
+  .agnone { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: .85rem; color: #777; padding: .2rem 0; }
+  .item .pri { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid #1a1a1a; background: #fff;
+               font-weight: 800; font-size: .95rem; color: #1a1a1a; }
+  .item .pri.on { background: #1a1a1a; color: #fff; }
+  .tk.fin::before { display: none; }
+
+  /* ---------- Clean layout: date bar on top, calendar left, tasks right ---------- */
+  #dow { display: none; }
+  .topl { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem .8rem; }
+  .topl .date { order: 1; margin: 0; }
+  .topl .hello { order: 2; }
+  .topl .sub { order: 3; flex-basis: 100%; display: none; }
+  .topl .sub.warn { display: inline-flex; flex-basis: auto; }
+  .date .d1, .date .d2, .date .d3 { display: inline; }
+  .topl .date { flex: 1; min-width: 0; font-size: 1.6rem; }
+  .topl .hello { flex: 0 0 auto; }
+  .todos .tk .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .todo-wrap { border: 0; border-top: 1.5px solid #d4d4d4; border-radius: 0; padding: .6rem 0 0; }
+  @media (orientation: landscape) {
+    body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+           grid-template-areas: "top top" "cal todo"; column-gap: 0; row-gap: .6rem; }
+    body.big { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .top { flex-direction: row; align-items: center; zoom: 1; padding-bottom: .5rem; border-bottom: 1.5px solid #d4d4d4; }
+    .date { font-size: 1.35rem; }
+    .cal { padding-right: 1rem; }
+    .todo-wrap { border-top: 0; border-left: 1.5px solid #d4d4d4; padding: 0 0 0 .6rem; }
+    body.no-todo { grid-template-areas: "top" "cal"; }
+    #wideBtn { display: inline-flex; align-items: center; justify-content: center; }
+    body.wide { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
+    body.wide .heads .nav { display: none; }
+    body.wide .heads, body.wide .alldays, body.wide .later, body.wide .tl { padding-left: 1.6rem; }
+    body.wide .tl { margin-top: .5rem; }
+    body.wide .tmrw .agi { font-size: .78rem; padding: .18rem 0; white-space: nowrap; }
+    body.wide .tmrw .agi span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    body.wide .tmrw .agt { flex-basis: 3.1rem; font-size: .68rem; }
+    body.wide .tmrw { flex: 0 0 auto; max-height: 30%; overflow-y: auto; margin-top: .4rem; padding-top: .3rem; border-top: 1.5px solid #d4d4d4; }
+    body.wide .todos .tk .tt { display: block; -webkit-line-clamp: unset; }
+    body.wide .todos .tk .tt { font-size: .92rem; }
+  }
+
+  /* ---------- Grey containers ---------- */
+  .todo-wrap { background: #efefef; border: 0; border-radius: 1.1rem; padding: .65rem .85rem .35rem .45rem; }
+  .todo-wrap .tk { border-bottom-color: #d6d6d6; }
+  .todo-wrap .tk .box { background: #fff; }
+  .todo-wrap .tk.fin .box { background: #1a1a1a; }
+  @media (orientation: landscape) {
+    .todo-wrap { border-left: 0; padding: .65rem .85rem .35rem .45rem; margin-left: .8rem; }
+    .cal { padding-right: 0; }
+    body.wide .tmrw { background: #efefef; border-top: 0; border-radius: .9rem; padding: .45rem .7rem .3rem; margin-top: .6rem; }
+    body.wide .tmrw .agi { border-bottom-color: #d6d6d6; }
+  }
+
+  /* ---------- Task pages ---------- */
+  .todo-wrap.away #todoTitle { display: none; }
+  .todo-wrap.away .todo-head { justify-content: flex-end; }
+  .ptabs { position: relative; display: flex; gap: .85rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; flex: 0 0 auto;
+           padding: 0 .2rem 0 .55rem; margin: .3rem 0 .1rem; border-bottom: 1px solid #d0d0d0; }
+  .ptabs::-webkit-scrollbar { display: none; }
+  .ptabs button { flex: 0 0 auto; border: 0; background: none; font: inherit; font-size: .78rem; font-weight: 800; color: #8a8a8a;
+                  padding: .28rem 0 .25rem; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .ptabs button.on { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+  .ptabs small { font-size: .7rem; font-weight: 700; margin-left: .2rem; }
+  #psearch { flex: 0 0 auto; margin: .35rem 0 .1rem .55rem; width: calc(100% - .55rem); font: inherit; font-size: .82rem; height: 1.9rem;
+             border: 2px solid #d0d0d0; border-radius: 99px; padding: 0 .8rem; background: #fff; outline: none; }
+  #psearch[hidden], #todayBtn[hidden] { display: none; }
+  .todos { touch-action: pan-y; }
+
+  .n-tasks { margin-top: .7rem; }
+  .n-ev .tm { font-weight: 800; }
 </style>
 </head>
 <body>
@@ -305,7 +429,6 @@
       <div class="date" id="date"></div>
       <div class="sub" id="sub"></div>
     </div>
-    <div class="wx" id="weather"></div>
     <div class="quote" id="quote"></div>
   </div>
 
@@ -314,12 +437,15 @@
     <div class="alldays" id="alldays"></div>
     <div class="tl" id="tl"></div>
     <div class="later" id="later"></div>
+    <div class="tmrw" id="tmrw"></div>
   </div>
 
   <div class="todo-wrap">
-    <div class="todo-head"><h2 id="todoTitle">To-do</h2>
-      <div class="todo-btns"><button class="plus alt" id="plus" aria-label="Type a to-do">+</button>
+    <div class="todo-head"><h2 id="todoTitle">Tasks</h2>
+      <div class="todo-btns"><button class="plus alt" id="wideBtn" aria-label="Make tasks bigger"></button><button class="plus txt" id="todayBtn" hidden>Today</button><button class="plus alt" id="plus" aria-label="Type a to-do">+</button>
         <button class="plus" id="mic" aria-label="Say your to-dos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/></svg></button></div></div>
+    <div class="ptabs" id="ptabs"></div>
+    <input id="psearch" type="search" placeholder="Search tasks" autocomplete="off" hidden>
     <div class="todos" id="todos"></div>
   </div>
 
@@ -346,12 +472,22 @@
 
   <div class="sheet" id="edit" hidden>
     <div class="card">
-      <div class="card-head"><h2>Edit to-do</h2><button class="done" id="eClose">Cancel</button></div>
-      <input id="eTitle" maxlength="200">
-      <div class="e-row"><label for="eDue">Due</label><select id="eDue"></select></div>
-      <div class="btnrow"><button class="btn" id="eDone">Mark done</button><button class="btn dark" id="eSave">Save</button></div>
+      <div class="card-head"><h2>Edit task</h2><button class="done" id="eClose">Cancel</button></div>
+      <input id="eTitle" maxlength="300">
+      <div class="e-grid">
+        <div><label for="eDue">Due</label><input type="date" id="eDue"></div>
+        <div><label for="ePri">Priority</label><select id="ePri"><option value="">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
+        <div><label for="eMin">Minutes</label><input type="number" id="eMin" min="1" inputmode="numeric"></div>
+        <div><label for="eRep">Repeats</label><select id="eRep"><option value="">No</option><option value="1">Every day</option><option value="2">Every 2 days</option><option value="7">Weekly</option><option value="14">Every 2 weeks</option><option value="m">Monthly</option></select></div>
+      </div>
+      <label class="e-check"><input type="checkbox" id="eBack">Back burner (long-term, kept out of the way)</label>
+      <div style="margin-top:.6rem"><span class="e-lbl">Do these first</span><div class="e-pre" id="ePre"></div></div>
+      <div style="margin-top:.6rem"><span class="e-lbl">Notes</span><textarea class="en" id="eNotes" rows="2"></textarea></div>
+      <div class="btnrow"><button class="btn ghost" id="eDel">Delete</button><button class="btn" id="eDone">Mark done</button><button class="btn dark" id="eSave">Save</button></div>
     </div>
   </div>
+
+  <div id="toast" hidden><span id="toastMsg"></span><button id="undo">Undo</button></div>
 
   <div class="night" id="night" hidden>
     <div class="n-time" id="nTime"></div>
@@ -383,7 +519,7 @@ const CONFIG = {
   TASK_LIST: null,      // null = your default Google Tasks list, 'all' = every list
   NIGHT_START: 22,      // Night mode from 10pm (null = off)...
   NIGHT_END: 6,         // ...until 6am
-  SHOW_QUOTE: true,     // Daily quote in the sideways view
+  SHOW_QUOTE: false,    // (quote is hidden in this layout)
   VIEW: 'timeline',     // 'timeline' (day by day) or 'week'
   HIDDEN_CALS: [],      // Calendars you've hidden from the ☰ menu
   DATA_REFRESH_MIN: 5,  // How often to pull calendar/tasks/weather (keeps Google Tasks in sync)
@@ -427,13 +563,13 @@ function fmtRange(a, b) {
 function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
 function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 const isLandscape = () => innerWidth > innerHeight;
-const visibleDays = () => isLandscape() ? CONFIG.DAYS_LANDSCAPE : CONFIG.DAYS_PORTRAIT;
+const visibleDays = () => isWide() ? 1 : isLandscape() ? CONFIG.DAYS_LANDSCAPE : CONFIG.DAYS_PORTRAIT;
 
 let state = { events: [], calendars: [], tasks: [], taskLists: [], defaultList: null };
 let tempDay = false; // true when you've tapped into a single day from the week view
 const shownEvents = () => state.events.filter(e => !(CONFIG.HIDDEN_CALS || []).includes(e.calId));
-const weekMode = () => CONFIG.VIEW === 'week' && !tempDay;
-let wx = null, lastOK = 0;
+const weekMode = () => CONFIG.VIEW === 'week' && !tempDay && !isWide();
+let lastOK = 0;
 const bootAt = Date.now();
 let offset = 0, lastTouch = Date.now(), peekUntil = 0, swipedAt = 0;
 let EV = [];
@@ -442,28 +578,6 @@ let EV = [];
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const CHECK = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>';
 
-function wxIcon(code, bg) {
-  bg = bg || '#f1f1f1';
-  const cloud = '<path d="M7 19h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.2 3.2 0 0 0 7 19z"/>';
-  const upper = '<path d="M7 15h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.2 3.2 0 0 0 7 15z"/>';
-  const rays = (cx, cy, r, l) => [0,45,90,135,180,225,270,315].map(a => {
-    const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
-    return '<line x1="' + (cx + c * r) + '" y1="' + (cy + s * r) + '" x2="' + (cx + c * (r + l)) + '" y2="' + (cy + s * (r + l)) + '"/>';
-  }).join('');
-  let body;
-  if (code <= 1) body = '<circle cx="12" cy="12" r="4.5"/>' + rays(12, 12, 6.5, 2.5);
-  else if (code === 2) body = '<circle cx="9" cy="8" r="3.2"/>' + rays(9, 8, 4.8, 1.8) +
-    '<path fill="' + bg + '" d="M8 21h10a3.6 3.6 0 0 0 .4-7.2 5.3 5.3 0 0 0-10.3 1.4A2.9 2.9 0 0 0 8 21z"/>';
-  else if (code === 3) body = cloud;
-  else if (code === 45 || code === 48) body = '<line x1="3" y1="9" x2="21" y2="9"/><line x1="5" y1="13" x2="19" y2="13"/><line x1="3" y1="17" x2="21" y2="17"/>';
-  else if ((code >= 71 && code <= 77) || code === 85 || code === 86)
-    body = upper + '<circle cx="8" cy="19" r=".6"/><circle cx="12" cy="21" r=".6"/><circle cx="16" cy="19" r=".6"/>';
-  else if (code >= 95) body = upper + '<path d="M12.5 15l-2 3.5h3l-2 3.5"/>';
-  else body = upper + '<line x1="8" y1="18" x2="7" y2="21"/><line x1="12" y1="18" x2="11" y2="21"/><line x1="16" y1="18" x2="15" y2="21"/>';
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
-}
-
-// ---------- Header ----------
 function renderHeader() {
   const now = new Date(), h = now.getHours();
   const hello = h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -514,72 +628,7 @@ const WMO = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48
   71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',
   85:'Snow showers',86:'Snow showers',95:'Storms',96:'Storms',99:'Storms'};
 
-async function loadWeather() {
-  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CONFIG.LAT + '&longitude=' + CONFIG.LON +
-    '&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
-    '&temperature_unit=fahrenheit&timezone=auto&forecast_days=2';
-  try {
-    wx = await (await fetch(url)).json();
-    renderWeather();
-  } catch (e) {
-    console.warn('weather failed', e);
-    if (!wx) $('weather').innerHTML = '<div class="wx-main"><div class="sub2">Weather unavailable</div></div>';
-  }
-}
-
-function renderWeather() {
-  if (!wx || !wx.current) return;
-  const c = wx.current, d = wx.daily, r = Math.round;
-  const rain = d.precipitation_probability_max[0] || 0;
-  let hourly = '';
-  const now = new Date();
-  const i0 = wx.hourly.time.findIndex(t => new Date(t) > now);
-  for (let k = 0; k < 5 && i0 >= 0; k++) {
-    const i = i0 + k * 2;
-    if (i >= wx.hourly.time.length) break;
-    const t = new Date(wx.hourly.time[i]);
-    hourly += '<div class="h">' + fmtTime(t) + wxIcon(wx.hourly.weather_code[i]) + '<b>' + r(wx.hourly.temperature_2m[i]) + '°</b></div>';
-  }
-  $('weather').innerHTML = '<div class="wx-main">' + wxIcon(c.weather_code) +
-    '<div><div class="temp">' + r(c.temperature_2m) + '°</div>' +
-    '<div class="sub2">' + esc(WMO[c.weather_code] || '') + '</div>' +
-    '<div class="sub2">' + r(d.temperature_2m_max[0]) + '° / ' + r(d.temperature_2m_min[0]) + '°' +
-    (rain >= 20 ? ' · ' + rain + '% rain' : '') + '</div></div></div>' +
-    '<div class="hourly">' + hourly + '</div>';
-  renderCalendar(); fitTodos();
-  if (!$('night').hidden) renderNight();
-}
-
-// ---------- Daily quote ----------
-const QUOTES = [
-  ['Very little is needed to make a happy life.', 'Marcus Aurelius'],
-  ['Our life is frittered away by detail. Simplify, simplify.', 'Henry David Thoreau'],
-  ['Write it on your heart that every day is the best day in the year.', 'Ralph Waldo Emerson'],
-  ['Well begun is half done.', 'Proverb'],
-  ['Slow and steady wins the race.', 'Aesop'],
-  ['A journey of a thousand miles begins with a single step.', 'Lao Tzu'],
-  ['The best way out is always through.', 'Robert Frost'],
-  ['Hope is the thing with feathers.', 'Emily Dickinson'],
-  ['Little strokes fell great oaks.', 'Benjamin Franklin'],
-  ['Lost time is never found again.', 'Benjamin Franklin'],
-  ['Be patient toward all that is unsolved in your heart.', 'Rainer Maria Rilke'],
-  ['Many hands make light work.', 'Proverb'],
-  ['Rome wasn’t built in a day.', 'Proverb'],
-  ['Fortune favors the bold.', 'Virgil'],
-  ['Be not afraid of going slowly; be afraid only of standing still.', 'Proverb'],
-  ['One day at a time.', 'Proverb']
-];
-function renderQuote() {
-  const el = $('quote');
-  el.className = 'quote' + (CONFIG.SHOW_QUOTE ? ' on' : '');
-  const now = new Date();
-  const day = Math.floor((startOfDay(now) - new Date(now.getFullYear(), 0, 0)) / 864e5);
-  const q = QUOTES[day % QUOTES.length];
-  el.innerHTML = '“' + esc(q[0]) + '”<small>' + esc(q[1]) + '</small>';
-}
-
-// ---------- Calendar + tasks ----------
+function renderQuote() {}   // the daily quote isn't part of this layout
 function demoData() {
   const t = startOfDay(new Date());
   const at = (day, h, m) => { const x = addDays(t, day); x.setHours(h, m || 0); return x.toISOString(); };
@@ -672,7 +721,22 @@ function layout(evs) {
   return evs;
 }
 
+function isWide() { return WIDE && matchMedia('(orientation: landscape)').matches; }
+// In the wide tasks view: today as a timeline, tomorrow as a short list underneath
+function renderTmrw() {
+  const box = $('tmrw');
+  if (!isWide()) { box.innerHTML = ''; return; }
+  const ds = addDays(startOfDay(new Date()), 1), de = addDays(ds, 1);
+  const evs = shownEvents().filter(e => new Date(e.start) < de && new Date(e.end) > ds)
+    .sort((a, b) => (b.allDay - a.allDay) || (new Date(a.start) - new Date(b.start)));
+  box.innerHTML = '<div class="agd">Tomorrow</div>' + (evs.length ? evs.map(e => {
+    EV.push(e);
+    return '<div class="agi' + (e.mine === false ? ' other' : '') + '" data-i="' + (EV.length - 1) + '"><span class="agt">' +
+      (e.allDay ? 'All day' : fmtTime(new Date(e.start))) + '</span><span>' + esc(e.title) + '</span></div>';
+  }).join('') : '<div class="agnone">Nothing scheduled</div>');
+}
 function renderCalendar() {
+  if (isWide()) offset = 0;
   if (weekMode()) return renderWeek();
   $('tl').classList.remove('weekmode');
   const now = new Date(), today = startOfDay(now);
@@ -698,7 +762,10 @@ function renderCalendar() {
   // Zoomed window: a few hours at a time that follows the clock, with the rest listed underneath
   const Z = CONFIG.ZOOM_HOURS;
   const showsToday = offset === 0;
-  if (Z && Z < 24) {
+  if (isWide()) {
+    // Wide tasks view: the rest of today, from an hour ago to the end of the day
+    h0 = Math.max(0, Math.min(Math.floor((now - today) / 36e5) - 1, h1 - 4));
+  } else if (Z && Z < 24) {
     if (showsToday) {
       const nh = (now - today) / 36e5;
       h0 = nh - Z * 0.25;                       // "now" line sits a quarter of the way down
@@ -777,7 +844,7 @@ function renderCalendar() {
     html += '</div>';
   });
   $('tl').innerHTML = html;
-
+  renderTmrw();
 }
 
 // ---------- Week at a glance ----------
@@ -853,49 +920,7 @@ function closeSheet(id) { $(id).hidden = true; fullRefresh(); renderNight(); }
 $('dClose').addEventListener('click', () => closeSheet('detail'));
 $('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeSheet('detail'); });
 
-// ---------- To-dos ----------
-function renderTodos() {
-  const n = state.tasks.length;
-  $('todoTitle').innerHTML = 'To-do' + (n ? '<small>' + n + ' left</small>' : '');
-  if (!n) { $('todos').innerHTML = '<div class="empty">All clear, nice work ✓</div>'; return; }
-  $('todos').innerHTML = state.tasks.map(t => {
-    let due = '';
-    if (t.due) {
-      // Google Tasks due dates are date-only (midnight UTC)
-      const d = new Date(t.due), local = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-      const diff = Math.round((local - startOfDay(new Date())) / 864e5);
-      const txt = diff < 0 ? 'overdue' : diff === 0 ? 'today' : diff === 1 ? 'tmrw' : DOW[local.getDay()].slice(0, 3);
-      due = '<span class="due' + (diff <= 0 ? ' urgent' : '') + '">' + txt + '</span>';
-    }
-    return '<div class="todo" data-id="' + esc(t.id) + '"><span class="box">' + CHECK + '</span><span class="label">' +
-           esc(t.title) + '</span>' + due + '</div>';
-  }).join('');
-  fitTodos();
-}
-
-// The list scrolls now, so nothing needs hiding (kept so older calls still work)
-function fitTodos() {}
-
-const findTask = id => state.tasks.find(t => t.id === id) || {};
-
-// Tap the box to check it off; tap the words to edit
-$('todos').addEventListener('click', e => {
-  const row = e.target.closest('.todo');
-  if (!row || row.classList.contains('done')) return;
-  lastTouch = Date.now();
-  if (e.target.closest('.box')) return completeTask(row.dataset.id, row);
-  openEdit(row.dataset.id);
-});
-
-function completeTask(id, row) {
-  const task = findTask(id);
-  if (row) row.classList.add('done');
-  setTimeout(() => {
-    state.tasks = state.tasks.filter(t => t.id !== id);
-    renderTodos();
-    if (!String(id).startsWith('tmp')) post({ action: 'complete', id, listId: task.listId });
-  }, row ? 800 : 0);
-}
+// (to-dos now live in the Tasks section below)
 
 // ---------- Dates for due dates (Google Tasks stores date only) ----------
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -915,26 +940,305 @@ function dueOptions(sel) {
   return opts.map(([v, l]) => '<option value="' + v + '"' + (v === (sel || '') ? ' selected' : '') + '>' + esc(l) + '</option>').join('');
 }
 
-// ---------- Edit an existing to-do ----------
-let editId = null;
+// ---------- Tasks (kept by your Tasks script, in one file in your Google Drive) ----------
+let TASKS = [], tasksOK = 0, editId = null;
+let WIDE = (() => { try { return localStorage.getItem('deskcal-wide') === '1'; } catch (e) { return false; } })();
+const isToday = ms => ms && ymd(new Date(ms)) === ymd(new Date());
+const finToday = t => (t.done && isToday(t.doneAt)) || (!t.done && t.repeat && isToday(t.lastDone));
+const TAPI = CONFIG.API_URL;   // tasks live in the same script as the calendar
+const tToday = () => ymd(new Date());
+const tPlus = n => ymd(addDays(new Date(), n));
+const openT = t => !t.done && !t.back;
+const findTask = id => TASKS.find(t => t.id === id);
+const blockersOf = t => (t.prereqs || []).map(findTask).filter(p => p && !p.done);
+const PRI = { high: 0, '': 1, med: 1, low: 2 };
+const pri = t => (PRI[t.priority || ''] ?? 1);
+const byDue = (a, b) => { const x = a.due || '9999', y = b.due || '9999'; return x < y ? -1 : x > y ? 1 : (a.created || 0) - (b.created || 0); };
+const blocked = t => !t.done && blockersOf(t).length > 0;
+const byPri = (a, b) => (blocked(a) - blocked(b)) || pri(a) - pri(b) || byDue(a, b);
+const byDueB = (a, b) => (blocked(a) - blocked(b)) || byDue(a, b);
+const REP = { '1': 'every day', '2': 'every 2 days', '7': 'weekly', '14': 'every 2 weeks', 'm': 'monthly' };
+const fmtMin = m => m >= 60 ? (m % 60 ? Math.floor(m / 60) + 'h ' + m % 60 + 'm' : m / 60 + ' hr') : m + ' min';
+function fmtDay(s) {
+  const d = fromYmd(s), diff = Math.round((d - startOfDay(new Date())) / 864e5);
+  if (diff === 0) return 'today';
+  if (diff === 1) return 'tomorrow';
+  if (diff === -1) return 'yesterday';
+  if (diff < -1) return -diff + ' days late';
+  if (diff < 7) return DOW[d.getDay()];
+  return MON3[d.getMonth()] + ' ' + d.getDate();
+}
+function nextDue(rep) {
+  const d = new Date();
+  if (rep === 'm') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + Number(rep));
+  return ymd(d);
+}
+function newTask(title, due, i, priority) {
+  return { id: 't' + Date.now().toString(36) + (i || 0) + Math.random().toString(36).slice(2, 5), title, due: due || '',
+    done: false, doneAt: null, priority: priority || '', tags: /^(call|phone)\b/i.test(title) ? ['call'] : [], minutes: null,
+    repeat: '', back: false, prereqs: [], notes: '', created: Date.now() };
+}
+function demoTasks() {
+  const t = tToday();
+  return [newTask('Send invoice', t), Object.assign(newTask('Call the dentist', tPlus(1)), { minutes: 5, priority: 'high' }),
+          newTask('Order supplies', ''), Object.assign(newTask('Plan the garden', ''), { back: true })];
+}
+
+async function loadTasks() {
+  if (DEMO) { if (!TASKS.length) TASKS = demoTasks(); return renderTodos(); }
+  if (!TAPI) return renderTodos();
+  if (pending) return;                       // don't undo a save that's still on its way
+  try {
+    const d = await (await fetch(TAPI + '?tasks=1&key=' + encodeURIComponent(KEY))).json();
+    if (d.error) throw new Error(d.error);
+    if (pending) return;
+    tasksOK = Date.now();
+    const next = d.tasks || [];
+    if (JSON.stringify(next) === JSON.stringify(TASKS)) return;   // nothing changed: no e-ink redraw
+    TASKS = next; renderTodos();
+  } catch (e) { setStatus('tasks offline'); }
+}
+// Saves go out one at a time, and the list only refreshes from Google once the last one lands
+let saveQ = Promise.resolve(), pending = 0;
+function tpost(payload) {
+  if (DEMO || !TAPI) return;
+  pending++;
+  saveQ = saveQ.then(async () => {
+    try {
+      const d = await (await fetch(TAPI, { method: 'POST', body: JSON.stringify(Object.assign({ key: KEY }, payload)) })).json();
+      if (d.error) throw new Error(d.error);
+      tasksOK = Date.now();
+      if (pending === 1 && JSON.stringify(d.tasks) !== JSON.stringify(TASKS)) { TASKS = d.tasks || TASKS; renderTodos(); }
+    } catch (e) { setStatus('not saved'); }
+    finally { pending--; }
+  });
+}
+// Check for changes made on your phone or computer every 2 minutes
+setInterval(() => {
+  if (!pending && $('edit').hidden && $('cap').hidden) loadTasks();
+}, 120000);
+function saveTask(t, changes) { Object.assign(t, changes); renderTodos(); tpost({ action: 'taskUpsert', task: t }); }
+
+// One task row. opts.day shows the due day, opts.sm makes it smaller
+function taskRow(t, opts) {
+  opts = opts || {};
+  const m = [];
+  if (t.done || opts.fin) {
+    const at = t.done ? t.doneAt : t.lastDone;
+    if (at) m.push('done ' + fmtTime(new Date(at)) + (t.repeat && !t.done ? ' · back ' + esc(fmtDay(t.due)) : ''));
+  } else {
+    if (t.due && t.due < tToday() && !t.repeat) m.push('<b>' + esc(fmtDay(t.due)) + '</b>');
+    else if (t.due && opts.day) m.push(esc(fmtDay(t.due)));
+    if (t.minutes) m.push(esc(fmtMin(t.minutes)));
+    if (t.repeat) m.push(esc(REP[t.repeat] || 'repeats'));
+    const b = blockersOf(t);
+    if (b.length) m.push('after ' + b.map(x => esc(x.title)).join(', '));
+    if (t.notes && (opts.notes || WIDE)) m.push(esc(t.notes));
+    if (WIDE && (t.tags || []).length) m.push('<span class="tg">#' + t.tags.map(esc).join(' #') + '</span>');
+  }
+  const fin = t.done || opts.fin;
+  return '<div class="tk p-' + esc(t.priority || 'none') + (fin ? ' fin' : '') + (blocked(t) && !fin ? ' blk' : '') + (opts.sm ? ' sm' : '') + '" data-id="' + esc(t.id) + '">' +
+    '<span class="box">' + CHECK + '</span><span class="lb"><span class="tt">' + esc(t.title) + '</span>' +
+    (m.length ? '<span class="mt">' + m.join(' · ') + '</span>' : '') + '</span></div>';
+}
+const sec = (label, n) => '<div class="tsec">' + label + (n != null ? '<small>' + n + '</small>' : '') + '</div>';
+
+// The side panel: today first, then a quieter look at the week
+// ---------- Task pages: Today, Everything, Quick, Calls, Waiting, Back burner, Done ----------
+let PAGE = 'today', pageQuery = '';
+const PAGES = [
+  ['today', 'Today', null],
+  ['all', 'Everything', openT],
+  ['quick', 'Quick', t => openT(t) && t.minutes && t.minutes <= 5],
+  ['calls', 'Calls', t => openT(t) && (t.tags || []).includes('call')],
+  ['waiting', 'Waiting', t => openT(t) && blockersOf(t).length],
+  ['back', 'Back burner', t => !t.done && t.back],
+  ['finished', 'Done', t => t.done]
+];
+function bucket(t) {
+  if (!t.due) return 'Anytime';
+  if (t.due < tToday()) return t.repeat ? 'Today' : 'Overdue';
+  if (t.due === tToday()) return 'Today';
+  if (t.due === tPlus(1)) return 'Tomorrow';
+  if (t.due <= tPlus(7)) return 'This week';
+  return 'Later';
+}
+function todayHTML() {
+  const all = TASKS.filter(openT), td = tToday(), wk = tPlus(7);
+  const now = all.filter(t => t.due && t.due <= td).sort(byPri);
+  const doneNow = TASKS.filter(finToday).sort((a, b) => ((a.done ? a.doneAt : a.lastDone) || 0) - ((b.done ? b.doneAt : b.lastDone) || 0));
+  const soon = all.filter(t => t.due && t.due > td && t.due <= wk && !finToday(t)).sort(byDueB);
+  const later = all.filter(t => t.due && t.due > wk);
+  const any = all.filter(t => !t.due).sort(byPri);
+  let h = sec('Today', now.length ? now.length + ' left' : null) +
+    (now.length ? now.map(t => taskRow(t)).join('') : (doneNow.length ? '' : '<div class="tclear">All clear for today ✓</div>')) +
+    doneNow.map(t => taskRow(t, { fin: 1, sm: 1 })).join('');
+  if (soon.length) h += sec('Coming up') + soon.map(t => taskRow(t, { day: 1, sm: !WIDE })).join('');
+  if (WIDE && later.length) h += sec('Later') + later.sort(byDue).map(t => taskRow(t, { day: 1 })).join('');
+  if (any.length) h += sec('Anytime') + any.map(t => taskRow(t, { sm: !WIDE })).join('');
+  const back = TASKS.filter(t => !t.done && t.back).length;
+  const extra = [later.length && !WIDE ? later.length + ' later' : '', back ? back + ' on the back burner' : ''].filter(Boolean).join(' · ');
+  return h + '<button class="tmore" data-open="all">' + (extra ? extra + ' · ' : '') + 'See everything ›</button>';
+}
+function pageHTML(view) {
+  const q = view === 'all' ? pageQuery.trim().toLowerCase() : '', cutoff = Date.now() - 30 * 864e5;
+  const match = t => !q || (t.title + ' ' + (t.notes || '') + ' ' + (t.tags || []).join(' ')).toLowerCase().includes(q);
+  const f = PAGES.find(x => x[0] === view)[2];
+  const rows = TASKS.filter(f).filter(match).filter(t => view !== 'finished' || (t.doneAt || 0) > cutoff);
+  if (view === 'finished') {
+    const g = {};
+    rows.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).forEach(t => { const k = t.doneAt ? ymd(new Date(t.doneAt)) : ''; (g[k] = g[k] || []).push(t); });
+    return Object.keys(g).map(k => { const l = k ? fmtDay(k) : 'Earlier'; return sec(l === 'today' ? 'Today' : l === 'yesterday' ? 'Yesterday' : k ? dueLabel(k) : l, g[k].length) + g[k].map(t => taskRow(t)).join(''); }).join('') ||
+      '<div class="tclear">Nothing done in the last 30 days yet. Checked-off tasks land here so you can see what you did.</div>';
+  }
+  if (view === 'back') {
+    return rows.sort(byPri).map(t => taskRow(t, { day: 1, notes: 1 })).join('') ||
+      '<div class="tclear">Nothing here yet. Long-term projects and ideas go here, out of the way. Add one while you’re on this page, or tap a task and check “Back burner.”</div>';
+  }
+  const g = {};
+  rows.forEach(t => (g[bucket(t)] = g[bucket(t)] || []).push(t));
+  const empty = { quick: 'No 5-minute tasks right now.', calls: 'No calls to make.', waiting: 'Nothing is waiting on something else.' };
+  return ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'Anytime'].filter(k => g[k])
+    .map(k => sec(k, g[k].length) + g[k].sort(k === 'Later' || k === 'This week' ? byDueB : byPri)
+      .map(t => taskRow(t, { day: k === 'This week' || k === 'Later', notes: 1 })).join('')).join('') ||
+    '<div class="tclear">' + (q ? 'No matches.' : empty[view] || 'Nothing here.') + '</div>';
+}
+function renderTodos() {
+  const box = $('todos');
+  if (!DEMO && !TAPI) { box.innerHTML = '<div class="tclear">Tasks aren’t connected yet.</div>'; return; }
+  $('ptabs').innerHTML = PAGES.map(([k, l, f]) => {
+    const n = f && k !== 'finished' ? TASKS.filter(f).length : 0;
+    return '<button data-page="' + k + '" class="' + (PAGE === k ? 'on' : '') + '">' + l + (n ? '<small>' + n + '</small>' : '') + '</button>';
+  }).join('');
+  const on = $('ptabs').querySelector('.on');
+  if (on) $('ptabs').scrollLeft = Math.max(0, on.offsetLeft - $('ptabs').clientWidth / 2 + on.offsetWidth / 2);
+  const st = box.scrollTop;
+  box.innerHTML = PAGE === 'today' ? todayHTML() : pageHTML(PAGE);
+  box.scrollTop = st;
+  $('todayBtn').hidden = PAGE === 'today';
+  document.querySelector('.todo-wrap').classList.toggle('away', PAGE !== 'today');
+  $('psearch').hidden = PAGE !== 'all';
+  $('wideBtn').innerHTML = WIDE
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  $('wideBtn').setAttribute('aria-label', WIDE ? 'Make the calendar bigger' : 'Make tasks bigger');
+}
+function goPage(k) {
+  lastTouch = Date.now();
+  if (PAGE === k) return;
+  PAGE = k;
+  $('todos').scrollTop = 0;
+  renderTodos();
+}
+function stepPage(dir) {
+  const i = PAGES.findIndex(p => p[0] === PAGE), j = i + dir;
+  if (j >= 0 && j < PAGES.length) goPage(PAGES[j][0]);
+}
+$('ptabs').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b) goPage(b.dataset.page); });
+$('todayBtn').addEventListener('click', () => goPage('today'));
+$('psearch').addEventListener('input', e => { pageQuery = e.target.value; lastTouch = Date.now(); renderTodos(); });
+// Wander back to Today if left on another page
+setInterval(() => {
+  if (PAGE !== 'today' && Date.now() - lastTouch > CONFIG.SNAP_BACK_MIN * 60000) { pageQuery = ''; $('psearch').value = ''; goPage('today'); }
+}, 30000);
+
+function setWide(on) {
+  if (WIDE === on) return;
+  WIDE = on;
+  try { localStorage.setItem('deskcal-wide', on ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('wide', on);
+  $('todos').scrollTop = 0;
+  renderTodos(); renderCalendar(); fullRefresh();
+  lastTouch = Date.now();
+}
+document.body.classList.toggle('wide', WIDE);
+$('wideBtn').addEventListener('click', () => setWide(!WIDE));
+// Swipe the task list sideways to flip between pages
+let wx0 = null, wy0 = 0;
+$('todos').addEventListener('pointerdown', e => { wx0 = e.clientX; wy0 = e.clientY; });
+$('todos').addEventListener('pointerup', e => {
+  if (wx0 === null) return;
+  const dx = e.clientX - wx0, dy = e.clientY - wy0; wx0 = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { swipedAt = Date.now(); stepPage(dx < 0 ? 1 : -1); }
+});
+function fitTodos() {}
+
+// Tap the circle to check off; tap the words to edit
+function onTaskTap(e) {
+  if (Date.now() - swipedAt < 400) return;
+  lastTouch = Date.now();
+  const more = e.target.closest('[data-open]');
+  if (more) return goPage(more.dataset.open);
+  const row = e.target.closest('.tk');
+  if (!row) return;
+  if (e.target.closest('.box')) return checkOff(row.dataset.id, row.classList.contains('fin'));
+  openEdit(row.dataset.id);
+}
+$('todos').addEventListener('click', onTaskTap);
+
+
+let undoFn = null, toastT = null;
+function toast(msg, undo) {
+  $('toastMsg').textContent = msg; undoFn = undo; $('toast').hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, 7000);
+}
+$('undo').addEventListener('click', () => { if (undoFn) undoFn(); $('toast').hidden = true; undoFn = null; });
+
+function checkOff(id, crossed) {
+  const t = findTask(id);
+  if (!t) return;
+  if (t.done) return saveTask(t, { done: false, doneAt: null });
+  if (crossed && t.repeat) return saveTask(t, { due: tToday(), lastDone: null });   // undo a chore done today
+  if (t.repeat) {
+    const prev = { due: t.due, lastDone: t.lastDone || null }, nd = nextDue(t.repeat);
+    saveTask(t, { due: nd, lastDone: Date.now() });
+    toast(t.title + ' · next ' + fmtDay(nd), () => saveTask(t, prev));
+  } else {
+    saveTask(t, { done: true, doneAt: Date.now() });
+    toast('Done · it’s in Finished', () => saveTask(t, { done: false, doneAt: null }));
+  }
+}
+
+// ---------- Edit a task ----------
 function openEdit(id) {
   const t = findTask(id);
-  if (!t.id) return;
+  if (!t) return;
   editId = id;
   $('eTitle').value = t.title;
-  $('eDue').innerHTML = dueOptions(taskDue(t));
+  $('eDue').value = t.due || '';
+  $('ePri').value = t.priority === 'high' || t.priority === 'low' ? t.priority : '';
+  $('eMin').value = t.minutes || '';
+  $('eRep').value = t.repeat || '';
+  $('eBack').checked = !!t.back;
+  $('eNotes').value = t.notes || '';
+  const others = TASKS.filter(o => o.id !== id && (!o.done || (t.prereqs || []).includes(o.id))).sort(byDue);
+  $('ePre').innerHTML = others.map(o => '<label><input type="checkbox" value="' + esc(o.id) + '"' +
+    ((t.prereqs || []).includes(o.id) ? ' checked' : '') + '>' + esc(o.title) + '</label>').join('') ||
+    '<div class="hint">No other tasks.</div>';
+  $('eDone').textContent = t.done ? 'Not done' : 'Mark done';
+  $('eDel').textContent = 'Delete'; $('eDel').classList.remove('warn'); delete $('eDel').dataset.armed;
   $('edit').hidden = false;
+  lastTouch = Date.now();
 }
 $('eClose').addEventListener('click', () => closeSheet('edit'));
 $('edit').addEventListener('click', e => { if (e.target.id === 'edit') closeSheet('edit'); });
-$('eDone').addEventListener('click', () => { const id = editId; closeSheet('edit'); completeTask(id); });
+$('eDone').addEventListener('click', () => { const id = editId; closeSheet('edit'); checkOff(id); });
 $('eSave').addEventListener('click', () => {
-  const t = findTask(editId), title = $('eTitle').value.trim(), due = $('eDue').value;
+  const t = findTask(editId), title = $('eTitle').value.trim();
   closeSheet('edit');
-  if (!t.id || !title) return;
-  t.title = title; t.due = due ? due + 'T00:00:00.000Z' : null;
+  if (!t || !title) return;
+  saveTask(t, { title, due: $('eDue').value || '', priority: $('ePri').value, minutes: parseInt($('eMin').value, 10) || null,
+    repeat: $('eRep').value, back: $('eBack').checked, notes: $('eNotes').value.trim(),
+    prereqs: [...$('ePre').querySelectorAll('input:checked')].map(i => i.value) });
+});
+$('eDel').addEventListener('click', () => {
+  const b = $('eDel');
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; b.classList.add('warn'); return; }
+  const id = editId;
+  closeSheet('edit');
+  TASKS = TASKS.filter(t => t.id !== id);
   renderTodos();
-  if (!String(t.id).startsWith('tmp')) post({ action: 'update', id: t.id, listId: t.listId, title, due: due || null });
+  tpost({ action: 'taskDelete', id });
 });
 
 // ---------- Recording (plain WAV, which Gemini reads directly) ----------
@@ -1092,7 +1396,7 @@ async function sortOut(input) {
 function showReview(heard, note) {
   $('capTitle').textContent = capItems.length ? 'Look right?' : 'Nothing caught';
   const rows = capItems.map((it, i) =>
-    '<div class="item" data-i="' + i + '"><input value="' + esc(it.title) + '" maxlength="200">' +
+    '<div class="item" data-i="' + i + '"><button class="pri' + (it.pri ? ' on' : '') + '" aria-label="Important">!</button><input value="' + esc(it.title) + '" maxlength="200">' +
     '<select>' + dueOptions(it.due) + '</select><button class="x" aria-label="Remove">×</button></div>').join('');
   $('capBody').innerHTML = (note ? '<div class="note">' + esc(note) + '</div>' : '') +
     (heard ? '<div class="heard">“' + esc(heard) + '”</div>' : '') +
@@ -1112,6 +1416,8 @@ function showReview(heard, note) {
     if (e.target.tagName === 'SELECT') capItems[+row.dataset.i].due = e.target.value || null;
   };
   $('capItems').onclick = e => {
+    const pb = e.target.closest('.pri');
+    if (pb) { const it = capItems[+pb.closest('.item').dataset.i]; it.pri = !it.pri; pb.classList.toggle('on', it.pri); return; }
     if (!e.target.closest('.x')) return;
     capItems.splice(+e.target.closest('.item').dataset.i, 1);
     showReview(heard);
@@ -1129,13 +1435,14 @@ function addLabel() {
 }
 
 function saveAll() {
-  const items = capItems.map(x => ({ title: x.title.trim(), due: x.due || null })).filter(x => x.title);
+  const items = capItems.map(x => ({ title: x.title.trim(), due: x.due || null, pri: !!x.pri })).filter(x => x.title);
   capItems = [];
   closeCap();
   if (!items.length) return;
-  items.forEach((it, i) => state.tasks.unshift({ id: 'tmp' + Date.now() + i, title: it.title, due: it.due ? it.due + 'T00:00:00.000Z' : null }));
+  const made = items.map((it, i) => Object.assign(newTask(it.title, it.due, i, it.pri ? 'high' : ''), PAGE === 'back' ? { back: true } : {}));
+  TASKS = TASKS.concat(made);
   renderTodos();
-  post({ action: 'addMany', items });
+  tpost({ action: 'taskAddMany', tasks: made });
 }
 
 // ---------- Swiping between days + tapping events ----------
@@ -1152,7 +1459,11 @@ $('cal').addEventListener('pointerup', e => {
   if (sx === null) return;
   const dx = e.clientX - sx, dy = e.clientY - sy;
   sx = null;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swipedAt = Date.now(); shift(dx < 0 ? 1 : -1); }
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    swipedAt = Date.now();
+    if (isWide()) { if (dx > 0) setWide(false); return; }
+    shift(dx < 0 ? 1 : -1);
+  }
 });
 $('cal').addEventListener('click', e => {
   if (Date.now() - swipedAt < 400) return;
@@ -1188,20 +1499,18 @@ function renderNight() {
 
   // Before noon (after midnight) show today; otherwise tomorrow
   const early = h < 12, ds = addDays(startOfDay(now), early ? 0 : 1), de = addDays(ds, 1);
-  let wxHtml = '';
-  if (wx && wx.daily) {
-    const i = early ? 0 : 1, d = wx.daily;
-    if (d.time[i]) wxHtml = '<div class="n-wx">' + wxIcon(d.weather_code[i]) + Math.round(d.temperature_2m_max[i]) + '° / ' +
-      Math.round(d.temperature_2m_min[i]) + '°</div>';
-  }
+  const dayStr = ymd(ds);
+  const top = TASKS.filter(t => openT(t) && t.due && t.due <= dayStr).sort(byPri).slice(0, 3);
   const evs = shownEvents().filter(e => new Date(e.start) < de && new Date(e.end) > ds)
     .sort((a, b) => (b.allDay - a.allDay) || (new Date(a.start) - new Date(b.start)));
-  const shown = evs.slice(0, 5);
+  const shown = evs.slice(0, top.length ? 3 : 5);
   let list = shown.map(e => '<div class="n-ev' + (e.mine === false ? ' other' : '') + '"><span class="tm">' +
     (e.allDay ? 'All day' : fmtTime(new Date(e.start))) + '</span><span>' + esc(e.title) + '</span></div>').join('');
   if (!evs.length) list = '<div class="empty">Nothing on the calendar</div>';
   if (evs.length > shown.length) list += '<div class="n-more">+ ' + (evs.length - shown.length) + ' more</div>';
-  $('nCard').innerHTML = '<div class="n-head"><h3>' + (early ? 'Today' : 'Tomorrow') + '</h3>' + wxHtml + '</div>' + list;
+  const tasksHtml = top.length ? '<div class="n-head n-tasks"><h3>Top tasks</h3></div>' +
+    top.map(t => '<div class="n-ev"><span class="tm">' + (t.priority === 'high' ? '!' : '○') + '</span><span>' + esc(t.title) + '</span></div>').join('') : '';
+  $('nCard').innerHTML = '<div class="n-head"><h3>' + (early ? 'Today' : 'Tomorrow') + '</h3></div>' + list + tasksHtml;
 }
 $('night').addEventListener('click', () => {
   peekUntil = Date.now() + 2 * 60000;
@@ -1210,7 +1519,6 @@ $('night').addEventListener('click', () => {
 
 // ---------- Settings menu (saved on this device) ----------
 function options() {
-  const lists = state.taskLists || [];
   return [
     { key: 'VIEW', label: 'Calendar view', opts: [['timeline', 'Day by day'], ['week', 'Week']] },
     { key: 'HIDDEN_CALS', label: 'Calendars (tap to hide or show)', wrap: true, multi: true,
@@ -1221,17 +1529,13 @@ function options() {
     { key: 'DAY_END', label: 'Day ends (later events still show)', opts: [[18, '6pm'], [19, '7pm'], [20, '8pm'], [21, '9pm'], [22, '10pm']] },
     { key: 'SCALE', label: 'Text size', opts: [[1, 'Medium'], [1.15, 'Large'], [1.3, 'Larger'], [1.45, 'Huge']] },
     { key: 'ZOOM_HOURS', label: 'Hours shown at once (the rest are listed below)', opts: [[4, '4'], [6, '6'], [8, '8'], [null, 'All day']] },
-    { key: 'SHOW_TODOS', label: 'To-do list', opts: [[true, 'Show'], [false, 'Hide']] },
-    { key: 'TASK_LIST', label: 'Which task list', wrap: true,
-      current: CONFIG.TASK_LIST || state.defaultList,
-      opts: lists.map(l => [l.id, l.title]).concat([['all', 'All lists']]) },
+    { key: 'SHOW_TODOS', label: 'Task list', opts: [[true, 'Show'], [false, 'Hide']] },
     { key: 'NIGHT_START', label: 'Night mode starts', opts: [[null, 'Off'], [21, '9pm'], [22, '10pm'], [23, '11pm']] },
-    { key: 'NIGHT_END', label: 'Night mode ends', opts: [[5, '5am'], [6, '6am'], [7, '7am']] },
-    { key: 'SHOW_QUOTE', label: 'Daily quote (sideways)', opts: [[true, 'Show'], [false, 'Hide']] }
+    { key: 'NIGHT_END', label: 'Night mode ends', opts: [[5, '5am'], [6, '6am'], [7, '7am']] }
   ];
 }
 const SAVED_KEYS = ['VIEW', 'HIDDEN_CALS', 'DAYS_PORTRAIT', 'DAYS_LANDSCAPE', 'DAY_START', 'DAY_END', 'ZOOM_HOURS', 'SCALE', 'SHOW_TODOS',
-                    'TASK_LIST', 'NIGHT_START', 'NIGHT_END', 'SHOW_QUOTE'];
+                    'NIGHT_START', 'NIGHT_END'];
 
 function applySettings() {
   document.documentElement.style.setProperty('--scale', CONFIG.SCALE);
@@ -1240,7 +1544,7 @@ function applySettings() {
   document.documentElement.style.setProperty('--todo', Math.min(1, 1.3 / (CONFIG.SCALE || 1)));
   document.body.classList.toggle('big', (CONFIG.SCALE || 1) >= 1.3);
   document.body.classList.toggle('no-todo', !CONFIG.SHOW_TODOS);
-  renderQuote(); renderCalendar(); fitTodos();
+  renderQuote(); renderCalendar();
 }
 function renderMenu() {
   $('rows').innerHTML = options().map(o => {
@@ -1268,7 +1572,6 @@ $('rows').addEventListener('click', e => {
   SAVED_KEYS.forEach(k => saved[k] = CONFIG[k]);
   try { localStorage.setItem('deskcal-settings', JSON.stringify(saved)); } catch (err) {}
   renderMenu(); applySettings(); renderSub(); if (!$('night').hidden) renderNight();
-  if (key === 'TASK_LIST') loadData();
 });
 $('menuBtn').addEventListener('click', () => { renderMenu(); $('menu').hidden = false; });
 $('done').addEventListener('click', () => closeSheet('menu'));
@@ -1280,7 +1583,7 @@ $('refresh').addEventListener('click', async () => {
   if (b.classList.contains('busy')) return;
   b.classList.add('busy'); setStatus('updating…');
   goToday();
-  await Promise.all([loadWeather(), loadData()]);
+  await Promise.all([loadTasks(), loadData()]);
   b.classList.remove('busy');
   fullRefresh();
 });
@@ -1323,12 +1626,12 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 applySettings();
 render();
 tick();
-loadWeather();
+loadTasks();
 loadData();
-setInterval(() => { loadWeather(); loadData(); }, CONFIG.DATA_REFRESH_MIN * 60000);
+setInterval(() => { loadTasks(); loadData(); }, CONFIG.DATA_REFRESH_MIN * 60000);
 setInterval(fullRefresh, CONFIG.FULL_REFRESH_MIN * 60000);
-addEventListener('resize', () => { renderCalendar(); fitTodos(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadWeather(); loadData(); } });
+addEventListener('resize', () => { renderCalendar(); renderTodos(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadTasks(); loadData(); } });
 </script>
 </body>
 </html>
